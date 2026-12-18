@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caption Flow Pro — Legende vídeos em segundos</title>
+<meta name="description" content="Transcrição no seu computador, corte de silêncio, J-cut, revisão e legenda animada num lugar só, dentro do Premiere e do DaVinci Resolve. Vitalício.">
+<meta property="og:title" content="Caption Flow Pro — agora no DaVinci Resolve">
+<meta property="og:description" content="Transcrição, corte de silêncio, J-cut e legenda animada dentro do Premiere e do DaVinci. Pagamento único, acesso vitalício.">
+<meta property="og:image" content="https://captionflow.com.br/will/foto-leonan.jpg">
+<meta name="theme-color" content="#0e0e0e">
+<meta name="robots" content="noindex, nofollow">
+<script>
+  /* ======= PREÇO: mude só aqui ======= */
+  var PRECO = 347;            // valor à vista, em reais
+  var JUROS_MES = 0.0349;     // taxa da Kiwify no 12x (3,49% a.m.)
+  /* =================================== */
+</script>
+<!-- Meta Pixel (dataset "Kiwify - Caption Flow"): só PageView -->
+<script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1931027404195490');
+  fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1931027404195490&ev=PageView&noscript=1"></noscript>
+<link rel="icon" href="favicon.ico">
+<link rel="preload" as="font" type="font/woff2" href="fonts/TASAOrbiter-Bold.woff2" crossorigin>
+<link rel="preload" as="image" href="home/bn/poster.webp" fetchpriority="high">
+<style>
+@font-face{font-family:'TASAOrbiter';src:url(fonts/TASAOrbiter-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'TASAOrbiter';src:url(fonts/TASAOrbiter-Medium.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'TASAOrbiter';src:url(fonts/TASAOrbiter-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{color-scheme:dark;--or:#FF6D29;--or2:#ff8b52;--paper:#f6f5f3;--ink:#121212;--ink2:#5d5b58;
+  --f:'TASAOrbiter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--m:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{background:#0e0e0e;-webkit-text-size-adjust:100%}
+body{margin:0;background:#0e0e0e;color:#f5f3f1;font-family:var(--f);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0}
+img{max-width:100%;height:auto}
+.lp{max-width:480px;margin:0 auto;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+/* página dentro do celular */
+.lp{--pad:18px;color:#f5f3f1;font-size:15px}
+.hero{position:relative;padding:0 0 26px;overflow:hidden}
+.hin{padding:18px var(--pad) 0;display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;letter-spacing:-.01em}
+.brand img{width:24px;height:24px;border-radius:6px}
+.brand i{font-style:normal;font-size:10px;letter-spacing:.08em;color:var(--or);border:1px solid rgba(255,109,41,.5);border-radius:5px;padding:1px 5px}
+.brand span b{color:var(--or);font-weight:700}
+.hero h2{font-size:31px;line-height:1.02;letter-spacing:-.035em;font-weight:700;text-wrap:balance}
+.hero h2 em{font-style:normal;color:rgba(245,243,241,.5)}
+.hero h2 .or{color:var(--or);font-weight:inherit}
+.vid{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:4/5;max-width:100%;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.vid{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vid video{width:100%;height:100%;object-fit:cover;display:block}
+.vid .pp{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;opacity:0;transform:scale(.85);transition:opacity .25s,transform .25s;pointer-events:none}
+.vid.pausado .pp{opacity:1;transform:none}
+.vid .snd{position:absolute;right:10px;bottom:10px;font-family:var(--f);font-size:11.5px;font-weight:500;color:#fff;background:rgba(0,0,0,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 10px;cursor:pointer}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.chip{appearance:none;border:0;background:rgba(255,255,255,.06);color:rgba(245,243,241,.6);font-family:var(--f);font-size:11px;font-weight:500;line-height:1.2;border-radius:10px;padding:7px 4px 8px;position:relative;overflow:hidden;cursor:pointer;text-align:center;min-height:42px}
+.chip b{display:block;font-family:var(--m);font-weight:400;font-size:9.5px;color:rgba(245,243,241,.38);margin-bottom:2px}
+.chip .bar{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--or)}
+.chip.on{color:#fff;background:rgba(255,109,41,.14)}
+.chip.on b{color:var(--or2)}
+.chip:focus-visible,.cta:focus-visible,.bb a:focus-visible{outline:2px solid var(--or2);outline-offset:2px}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:15px;background:linear-gradient(180deg,#ff7c3d,#f2601d);color:#fff;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 10px 30px rgba(255,109,41,.28)}
+.cta small{font-weight:500;opacity:.85;font-size:13px}
+.sub{font-size:12.5px;color:rgba(245,243,241,.5);text-align:center;margin-top:-6px}
+.sub s{opacity:.8}
+.proof{display:flex;align-items:center;justify-content:center;gap:10px;font-size:12.5px;color:rgba(245,243,241,.6)}
+.av{display:flex}
+.av img{width:24px;height:24px;border-radius:50%;border:2px solid #0e0e0e;margin-left:-7px;object-fit:cover}
+.av img:first-child{margin-left:0}
+.offer .av img{border-color:var(--paper)}
+.oc{display:contents}
+.offer .otag{order:1}.offer .price{order:2}.offer .inc{order:3}.offer > .oc > .cta{order:4}.oproof{order:5}.seals{order:6}.gar{order:7}.ends{order:8}
+.oproof{display:flex;align-items:center;justify-content:center;gap:10px;font-size:12.5px;color:var(--ink2)}
+
+.sec{padding:34px var(--pad);display:flex;flex-direction:column;gap:16px;border-top:1px solid rgba(255,255,255,.06)}
+.sec h3{font-size:24px;letter-spacing:-.03em;line-height:1.08;font-weight:700;text-wrap:balance}
+.sec h3 em{font-style:normal;color:rgba(245,243,241,.5)}
+.nums{display:flex;flex-direction:column;gap:18px}
+.num{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:baseline}
+.num .n{font-size:40px;font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--or)}
+.num p{font-size:14px;color:rgba(245,243,241,.62)}
+.num p b{display:block;color:#f5f3f1;font-weight:500;font-size:15px}
+.where{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.05)}
+.where div{display:flex;justify-content:space-between;gap:12px;padding:13px 14px;font-size:14px;border-bottom:1px solid rgba(255,255,255,.06)}
+.where div:last-child{border-bottom:0}
+.where span:last-child{color:rgba(245,243,241,.55);text-align:right}
+.where .app{display:flex;align-items:center;gap:10px}
+.where .app img{width:24px;height:24px;border-radius:6px}
+.where div{align-items:center}
+.dep{overflow:hidden;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);touch-action:pan-y;cursor:grab;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.dep.agarrado{cursor:grabbing}
+.dep::-webkit-scrollbar{display:none}
+.dep-track{display:flex;gap:8px;width:max-content;will-change:transform;padding-right:8px}
+.dep-col{display:flex;flex-direction:column;gap:8px;width:220px;flex:none}
+.dep-col img{width:220px;height:auto;border-radius:14px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.08);-webkit-user-drag:none;user-select:none;pointer-events:none}
+.lbx{position:absolute;inset:0;z-index:9;background:rgba(0,0,0,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;padding:24px;cursor:zoom-out}
+.lbx[hidden]{display:none}
+.lbx img{max-width:100%;max-height:88%;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+
+.offer{margin:0 var(--pad);background:var(--paper);color:var(--ink);border-radius:24px;padding:22px 18px 18px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.otag{align-self:flex-start;background:#0e0e0e;color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border-radius:6px;padding:5px 8px}
+.otag i{font-style:normal;color:var(--or)}
+.price{display:flex;flex-direction:column;gap:2px}
+.price .de{font-size:14px;color:var(--ink2)}
+.price .de s{text-decoration-color:var(--or);text-decoration-thickness:2px}
+.price .por{font-size:52px;font-weight:700;letter-spacing:-.05em;line-height:1}
+.price .por small{font-size:22px;letter-spacing:-.02em;vertical-align:.95em;margin-right:2px}
+.price .parc{font-size:14px;color:var(--ink2)}
+.price .parc mark{background:#ffe7d9;color:var(--ink);border-radius:4px;padding:0 3px}
+.inc{display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(0,0,0,.08);padding-top:14px}
+.inc li{list-style:none;display:grid;grid-template-columns:18px 1fr;gap:8px;font-size:14px;line-height:1.35}
+.inc li::before{content:"";width:16px;height:16px;margin-top:1px;border-radius:50%;background:var(--or) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.seals{display:flex;flex-wrap:wrap;gap:6px}
+.seals span{font-size:11.5px;font-weight:500;background:rgba(0,0,0,.05);border-radius:999px;padding:5px 9px;color:#2b2a28}
+.ends{font-size:12.5px;color:var(--ink2);text-align:center}
+.ends b{color:var(--ink)}
+.gar{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:14px;border-radius:14px;background:rgba(0,0,0,.04);font-size:13px;color:var(--ink2)}
+.gar b{display:block;color:var(--ink);font-size:14px}
+.gar span{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:700;font-size:12px;line-height:1;text-align:center}
+
+.quem{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07)}
+.quem img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.quem p{font-size:13.5px;color:rgba(245,243,241,.62);line-height:1.4}
+.quem p b{display:block;color:#f5f3f1;font-weight:500;font-size:15px}
+.quem a{color:var(--or2);text-decoration:none}
+.fecho{display:flex;flex-direction:column;gap:14px;padding:22px 18px;border-radius:20px;background:linear-gradient(180deg,rgba(255,109,41,.14),rgba(255,109,41,.04));border:1px solid rgba(255,109,41,.25);text-align:center}
+.fecho h4{margin:0;font-size:21px;line-height:1.15;letter-spacing:-.02em;font-weight:700}
+.fecho p{font-size:14px;color:rgba(245,243,241,.66)}
+.foot a{color:inherit}
+.faq{display:flex;flex-direction:column}
+.faq details{border-bottom:1px solid rgba(255,255,255,.08)}
+.faq summary{list-style:none;cursor:pointer;padding:14px 0;font-size:15px;font-weight:500;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--or);font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{padding:0 0 14px;font-size:14px;color:rgba(245,243,241,.62)}
+.foot{padding:28px var(--pad) 110px;text-align:center;font-size:12px;color:rgba(245,243,241,.35)}
+
+/* barra de baixo */
+.bb{position:absolute;left:10px;right:10px;bottom:10px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 14px;border-radius:18px;
+  background:rgba(24,24,24,.96);box-shadow:0 10px 30px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.1);
+  transform:translateY(130%);transition:transform .45s cubic-bezier(.2,.9,.25,1)}
+.bb.show{transform:none}
+.bb .t{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.bb .t i{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--or)}
+.bb .t span{font-size:14px;font-weight:700;white-space:nowrap}
+.bb .t s{font-weight:400;color:rgba(245,243,241,.45);font-size:12.5px;margin-right:4px}
+.bb .rel{display:flex;align-items:center;gap:6px;color:var(--or2);flex:none;margin-left:auto}
+.bb .rel span{display:flex;flex-direction:column;line-height:1.15}
+.bb .rel small{font-size:9.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:rgba(245,243,241,.5)}
+.bb .rel b{font-size:13.5px;font-weight:700;color:#f5f3f1;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:360px){.bb .rel svg{display:none}.bb{gap:8px;padding-left:12px}}
+.bb a{flex:none;height:42px;display:grid;place-items:center;padding:0 14px;border-radius:12px;background:var(--or);color:#fff;font-weight:700;font-size:14px;text-decoration:none}
+
+
+.bb{position:fixed;left:max(10px,calc(50% - 230px));right:max(10px,calc(50% - 230px));bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.lbx{position:fixed}
+.foot{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+
+/* ── Seção: funciona com a sua IA ── */
+.ia .kick{align-self:flex-start;font-family:var(--m);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--or2);background:rgba(255,109,41,.1);border:1px solid rgba(255,109,41,.3);border-radius:999px;padding:5px 10px}
+.ia .lead{font-size:15px;color:rgba(245,243,241,.66)}
+.ia .lead b{color:#f5f3f1;font-weight:500}
+.chat{border-radius:20px;background:linear-gradient(180deg,#171717,#121212);border:1px solid rgba(255,255,255,.08);padding:14px;display:flex;flex-direction:column;gap:10px;min-height:356px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.chat-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.chat-h .nm{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.chat-h .sp{width:26px;height:26px;border-radius:8px;background:#222;border:1px solid #333;display:grid;place-items:center}
+.ias{display:flex;gap:4px}
+.ias span{font-size:10.5px;font-weight:500;color:rgba(245,243,241,.55);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:3px 7px;transition:all .3s}
+.ias span.on{color:#fff;border-color:var(--or);background:rgba(255,109,41,.14)}
+.con{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);font-size:12.5px}
+.con img{width:22px;height:22px;border-radius:6px}
+.con b{font-weight:500}
+.con small{display:block;color:#30d158;font-size:11px}
+.con i{margin-left:auto;width:8px;height:8px;border-radius:50%;background:#30d158;box-shadow:0 0 0 4px rgba(48,209,88,.15)}
+.msg{align-self:flex-end;max-width:86%;background:#2a2a2e;border-radius:16px 16px 4px 16px;padding:9px 12px;font-size:13.5px;line-height:1.4;min-height:38px}
+.msg .car{display:inline-block;width:1.5px;height:14px;background:#fff;vertical-align:-2px;margin-left:1px;animation:pisca 1s steps(1) infinite}
+@keyframes pisca{50%{opacity:0}}
+.resp{display:flex;flex-direction:column;gap:6px}
+.resp p{font-size:12.5px;color:rgba(245,243,241,.6)}
+.st{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);font-size:13px;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.25,1.2)}
+.st.vis{opacity:1;transform:none}
+.st .ic{width:18px;height:18px;border-radius:50%;flex:none;border:2px solid #444;border-top-color:var(--or);animation:gira .8s linear infinite}
+.st.ok .ic{animation:none;border:0;background:#30d158 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.st code{margin-left:auto;font-family:var(--m);font-size:10.5px;color:rgba(245,243,241,.38)}
+@keyframes gira{to{transform:rotate(360deg)}}
+.fim{font-size:13px;color:#f5f3f1;opacity:0;transition:opacity .4s}
+.fim.vis{opacity:1}
+.fim b{color:#30d158;font-weight:500}
+.ia-pts{display:flex;flex-direction:column;gap:12px}
+.ia-pts li{list-style:none;display:grid;grid-template-columns:30px 1fr;gap:10px;font-size:14px;color:rgba(245,243,241,.62);line-height:1.45}
+.ia-pts li b{display:block;color:#f5f3f1;font-weight:500;font-size:15px}
+.ia-pts .n{width:30px;height:30px;border-radius:9px;background:rgba(255,109,41,.12);border:1px solid rgba(255,109,41,.3);display:grid;place-items:center;color:var(--or);font-weight:700;font-size:14px}
+.ia .nota{font-size:12px}
+/* dobra laranja da IA: ocupa a largura toda da tela */
+.ia{position:relative;overflow:hidden;background:var(--or);color:#111;border-top:0;box-shadow:0 0 0 100vmax var(--or);clip-path:inset(0 -100vmax);padding-top:48px;padding-bottom:52px}
+.ia > *{position:relative;z-index:1}
+.ia h3{color:#111;font-size:30px}
+.ia h3 em{color:#fff}
+.ia .lead{color:rgba(17,17,17,.78);font-size:15.5px}
+.ia .lead b{color:#111;font-weight:700}
+.ia .chat{color:#f5f3f1;box-shadow:0 30px 60px rgba(80,20,0,.35),0 0 0 1px rgba(0,0,0,.25)}
+.ia-pts li{color:rgba(17,17,17,.75)}
+.ia-pts li b{color:#111;font-weight:700}
+.ia-pts .n{background:#111;border:0;color:var(--or)}
+.ia .nota{color:rgba(17,17,17,.6)}
+.ia + .sec{border-top:0}
+
+
+/* ═══ Computador (≥ 960 px): o celular não é afetado por nada daqui ═══ */
+@media (min-width:960px){
+  .lp{max-width:1160px;padding-inline:40px;font-size:16px;--pad:0px}
+  .hero{overflow:visible;padding:40px 0 64px}
+  .hin{padding-top:0}
+  .hin{--vw:clamp(330px,calc((100vh - 270px)*.8),460px);display:grid;grid-template-columns:minmax(0,1fr) var(--vw);column-gap:72px;row-gap:22px;
+    grid-template-areas:"sp vid" "brand vid" "title vid" "cta vid" "sub vid" "proof vid" "sp2 vid" ". chips";grid-template-rows:1fr auto auto auto auto auto 1fr auto}
+  .hin::before{content:"";grid-area:sp}.hin::after{content:"";grid-area:sp2}
+  .brand{grid-area:brand}.hero h2{grid-area:title;font-size:62px;line-height:1}
+  .vid{grid-area:vid;border-radius:24px;width:var(--vw)}
+  .chips{grid-area:chips;gap:6px}
+  .hin > .cta{grid-area:cta;justify-self:start;padding:0 34px;height:58px;font-size:17px}
+  .hin > .sub{grid-area:sub;text-align:left;margin-top:-8px}
+  .proof{grid-area:proof;justify-content:flex-start}
+  .sec{padding:80px 0;gap:28px}
+  .sec h3{font-size:44px}
+  .s-nums .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+  .s-nums .num{grid-template-columns:1fr;gap:10px}
+  .s-nums .num .n{font-size:64px}
+  .s-nums .num p{font-size:15px}
+  .s-nums .where{flex-direction:row}
+  .s-nums .where div{flex:1;border-bottom:0;border-right:1px solid rgba(255,255,255,.06);padding:18px 22px}
+  .s-nums .where div:last-child{border-right:0}
+  .ia{display:grid;grid-template-columns:minmax(0,1fr) 460px;column-gap:72px;row-gap:22px;padding-top:96px;padding-bottom:96px;
+    grid-template-areas:"title chat" "lead chat" "pts chat" "nota chat";align-content:center}
+  .ia h3{grid-area:title;font-size:52px}.ia .lead{grid-area:lead;font-size:17px;max-width:52ch}
+  .ia .chat{grid-area:chat;align-self:center}.ia .ia-pts{grid-area:pts}.ia .nota{grid-area:nota}
+  .ia-pts li{font-size:15px}
+  .s-dep .dep{margin-inline:calc(50% - 50vw);padding-inline:40px}
+  .s-dep .dep-col,.s-dep .dep-col img{width:260px}
+  .s-dep > .sub{text-align:center}
+  #of{padding-block:80px}
+  .offer{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"a b" "c b";column-gap:48px;row-gap:22px;padding:44px 48px;border-radius:32px;max-width:1000px;margin:0 auto}
+  .oc{display:flex;flex-direction:column;gap:16px}
+  .oc-a{grid-area:a}.oc-b{grid-area:b;justify-content:center}.oc-c{grid-area:c}
+  .oc-b .inc{border-top:0;padding-top:0;gap:12px}
+  .oc-b .inc li{font-size:16px}
+  .price .por{font-size:76px}.price .por small{font-size:28px}
+  .oc-c .cta{height:60px;font-size:18px}
+  .oproof{justify-content:flex-start}.ends{text-align:left}
+  .s-faq{max-width:1000px;margin:0 auto}
+  .quem{max-width:1000px;margin:0 auto;width:100%}
+  .fecho{max-width:620px;margin:12px auto 0;width:100%;padding:32px}
+  .s-faq .faq{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+  .foot{padding-top:40px}
+}
+
+@media (prefers-reduced-motion:reduce){.st,.fim{transition:none}.st .ic,.msg .car{animation:none}}
+
+
+@media (min-width:700px){body{background:radial-gradient(60% 40% at 50% 0,rgba(255,109,41,.08),transparent 70%),#0e0e0e}}
+@media (prefers-reduced-motion:reduce){.bb{transition:none}}
+</style>
+</head><body>
+<div class="lp">
+
+          <div class="hero">
+            <div class="hin">
+              <div class="brand"><img src="home/bn/img/icone.webp" width="96" height="96" alt=""><span>Caption<b>Flow</b></span><i>PRO</i></div>
+              <h2>A forma <b class="or">profissional</b> de lidar com legenda <em>no Premiere e no DaVinci.</em></h2>
+              <div class="vid">
+                <video id="v" poster="home/bn/poster.webp" data-src="home/bn/hero2.mp4" muted playsinline loop preload="none" width="720" height="900"></video>
+                <span class="pp" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+              </div>
+              <div class="chips" id="chips">
+                <button class="chip" type="button" data-i="0"><b>01</b>Transcreve<span class="bar"></span></button>
+                <button class="chip" type="button" data-i="1"><b>02</b>Corta<span class="bar"></span></button>
+                <button class="chip" type="button" data-i="2"><b>03</b>Blocos<span class="bar"></span></button>
+                <button class="chip" type="button" data-i="3"><b>04</b>Anima<span class="bar"></span></button>
+                <button class="chip" type="button" data-i="4"><b>05</b>Gera<span class="bar"></span></button>
+                <button class="chip" type="button" data-i="5"><b>06</b>Template<span class="bar"></span></button>
+                <button class="chip" type="button" data-i="6"><b>07</b>Lab<span class="bar"></span></button>
+                <button class="chip" type="button" data-i="7"><b>08</b>Som<span class="bar"></span></button>
+              </div>
+              <a class="cta" href="#of" id="hero-cta">Quero o Caption Flow</a>
+              <p class="sub">Pagamento único · 7 dias de garantia</p>
+              <div class="proof"><div class="av"><img src="home/bn/img/av-pedro.webp" width="96" height="96" loading="lazy" decoding="async" alt=""><img src="home/bn/img/av-bryan.webp" width="96" height="96" loading="lazy" decoding="async" alt=""><img src="home/bn/img/av-gleisson.webp" width="96" height="96" loading="lazy" decoding="async" alt=""><img src="home/bn/img/av-diego.webp" width="96" height="96" loading="lazy" decoding="async" alt=""><img src="home/bn/img/av-jammal.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></div>+1.200 editores já usam</div>
+            </div>
+          </div>
+
+          <div class="sec s-nums">
+            <h3>Paga uma vez. <em>Usa para sempre.</em></h3>
+            <div class="nums">
+              <div class="num"><span class="n">R$0</span><p><b>de mensalidade</b>Pagamento único, atualizações incluídas pelo app.</p></div>
+              <div class="num"><span class="n">∞</span><p><b>minutos de transcrição</b>Roda no seu computador. O vídeo não sobe para nenhum servidor.</p></div>
+              <div class="num"><span class="n">2</span><p><b>programas numa compra</b>Premiere e DaVinci, no Mac e no Windows.</p></div>
+            </div>
+            <div class="where">
+              <div><span class="app"><img src="home/bn/img/pr.webp" width="96" height="96" loading="lazy" decoding="async" alt="">Premiere Pro</span><span>2025, 2026 e 2027</span></div>
+              <div><span class="app"><img src="home/bn/img/dr.webp" width="96" height="96" loading="lazy" decoding="async" alt="">DaVinci Resolve 21</span><span>Free e Studio</span></div>
+              <div><span>Sistema</span><span>Mac e Windows</span></div>
+            </div>
+          </div>
+
+          <div class="sec ia" id="ia">
+            <h3>Peça para a sua IA. <em>O Caption Flow faz.</em></h3>
+            <p class="lead">A sua IA já sabe editar, mas edita genérico: o mesmo estilo de todo mundo. <b>Conectada ao Caption Flow, ela edita do jeito profissional</b>, com os seus templates, os seus ajustes e o workflow que você já usa no Premiere e no DaVinci.</p>
+            <div class="chat" id="iaChat" aria-label="Exemplo: a IA usando o Caption Flow">
+              <div class="chat-h"><span class="nm"><span class="sp"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ff8b52" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg></span>Sua IA</span><span class="ias"><span>Claude</span><span>Codex</span><span>Cursor</span></span></div>
+              <div class="con"><img src="home/bn/img/icone.webp" width="96" height="96" alt=""><span><b>Caption Flow Pro</b><small>conectado</small></span><i></i></div>
+              <div class="msg" id="iaMsg"><span id="iaTxt"></span><span class="car"></span></div>
+              <div class="resp">
+                <p id="iaP" style="opacity:0">Certo! Usando o Caption Flow:</p>
+                <div class="st" id="s1"><span class="ic"></span>Transcrevendo o vídeo<code>transcrever</code></div>
+                <div class="st" id="s2"><span class="ic"></span>Cortando 14 silêncios<code>cortar</code></div>
+                <div class="st" id="s3"><span class="ic"></span>Gerando 82 legendas<code>gerar</code></div>
+                <div class="st" id="s4"><span class="ic"></span>Aplicando o seu template<code>template</code></div>
+                <div class="fim" id="iaFim"><b>Pronto.</b> Está tudo na sua timeline, pode revisar.</div>
+              </div>
+            </div>
+            <ul class="ia-pts">
+              <li><span class="n">1</span><span><b>Usa a IA que você já assina</b>Sem chave de API e sem crédito extra. Você conecta o seu Claude, Codex ou Cursor.</span></li>
+              <li><span class="n">2</span><span><b>Com o seu estilo, não o da IA</b>Ela usa a transcrição, os cortes, os templates e os presets do Caption Flow, os mesmos que você já usa. Nada de legenda genérica.</span></li>
+              <li><span class="n">3</span><span><b>Você continua no controle</b>Tudo cai na sua timeline, pronto para revisar. Os cortes saem numa cópia, o original fica intacto.</span></li>
+            </ul>
+            <p class="nota">Conecta pela aba IA do aplicativo, em dois passos.</p>
+          </div>
+
+          <div class="sec s-dep">
+            <h3>Quem usa, conta.</h3>
+            <div class="dep" id="dep"><div class="dep-track" id="depT"><div class="dep-col"><img src="home/bn/img/fb-01.webp" width="439" height="640" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div><div class="dep-col"><img src="home/bn/img/dep/n01.webp" width="640" height="368" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"><img src="home/bn/img/dep/n06.webp" width="640" height="547" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div><div class="dep-col"><img src="home/bn/img/fb-02.webp" width="448" height="640" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div><div class="dep-col"><img src="home/bn/img/dep/n03.webp" width="640" height="433" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"><img src="home/bn/img/dep/n15.webp" width="640" height="549" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div><div class="dep-col"><img src="home/bn/img/fb-03.webp" width="442" height="640" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div><div class="dep-col"><img src="home/bn/img/dep/n14.webp" width="640" height="921" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div><div class="dep-col"><img src="home/bn/img/fb-06.webp" width="442" height="640" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div><div class="dep-col"><img src="home/bn/img/dep/n02.webp" width="640" height="370" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"><img src="home/bn/img/dep/n13.webp" width="640" height="533" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div><div class="dep-col"><img src="home/bn/img/fb-07.webp" width="445" height="640" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div><div class="dep-col"><img src="home/bn/img/dep/n11.webp" width="640" height="325" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"><img src="home/bn/img/dep/n05.webp" width="640" height="291" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"><img src="home/bn/img/dep/n08.webp" width="640" height="155" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div><div class="dep-col"><img src="home/bn/img/fb-08.webp" width="447" height="640" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div><div class="dep-col"><img src="home/bn/img/dep/n04.webp" width="640" height="239" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"><img src="home/bn/img/dep/n12.webp" width="640" height="212" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"><img src="home/bn/img/dep/n07.webp" width="640" height="222" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div><div class="dep-col"><img src="home/bn/img/fb-09.webp" width="442" height="640" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div><div class="dep-col"><img src="home/bn/img/dep/n10.webp" width="640" height="205" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"><img src="home/bn/img/dep/n11b.webp" width="640" height="146" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div><div class="dep-col"><img src="home/bn/img/fb-10.webp" width="441" height="640" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div><div class="dep-col"><img src="home/bn/img/fb-01.webp" width="439" height="640" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div><div class="dep-col"><img src="home/bn/img/dep/n01.webp" width="640" height="368" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"><img src="home/bn/img/dep/n06.webp" width="640" height="547" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div><div class="dep-col"><img src="home/bn/img/fb-02.webp" width="448" height="640" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div><div class="dep-col"><img src="home/bn/img/dep/n03.webp" width="640" height="433" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"><img src="home/bn/img/dep/n15.webp" width="640" height="549" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div><div class="dep-col"><img src="home/bn/img/fb-03.webp" width="442" height="640" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div><div class="dep-col"><img src="home/bn/img/dep/n14.webp" width="640" height="921" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div><div class="dep-col"><img src="home/bn/img/fb-06.webp" width="442" height="640" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div><div class="dep-col"><img src="home/bn/img/dep/n02.webp" width="640" height="370" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"><img src="home/bn/img/dep/n13.webp" width="640" height="533" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div><div class="dep-col"><img src="home/bn/img/fb-07.webp" width="445" height="640" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div><div class="dep-col"><img src="home/bn/img/dep/n11.webp" width="640" height="325" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"><img src="home/bn/img/dep/n05.webp" width="640" height="291" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"><img src="home/bn/img/dep/n08.webp" width="640" height="155" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div><div class="dep-col"><img src="home/bn/img/fb-08.webp" width="447" height="640" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div><div class="dep-col"><img src="home/bn/img/dep/n04.webp" width="640" height="239" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"><img src="home/bn/img/dep/n12.webp" width="640" height="212" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"><img src="home/bn/img/dep/n07.webp" width="640" height="222" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div><div class="dep-col"><img src="home/bn/img/fb-09.webp" width="442" height="640" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div><div class="dep-col"><img src="home/bn/img/dep/n10.webp" width="640" height="205" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"><img src="home/bn/img/dep/n11b.webp" width="640" height="146" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div><div class="dep-col"><img src="home/bn/img/fb-10.webp" width="441" height="640" loading="lazy" decoding="async" alt="Mensagem real de cliente sobre o Caption Flow" draggable="false"></div></div></div><p class="sub" style="margin-top:0">Segure para pausar · toque para ler · mensagens reais de clientes</p>
+          </div>
+
+          <div class="sec" style="padding-top:0;border-top:0">
+            <div class="quem"><img src="home/bn/img/leonan.webp" width="160" height="160" loading="lazy" decoding="async" alt="Leonan Patrizzi"><p><b>Feito por um editor, para editores.</b>Leonan Patrizzi, criador do Caption Flow · <a href="https://www.instagram.com/leopatrizzi/" target="_blank" rel="noopener">@leopatrizzi</a></p></div>
+          </div>
+
+          <div class="sec" style="padding-inline:0" id="of">
+            <div class="offer">
+              <div class="oc oc-a">
+              <span class="otag">Acesso <i>vitalício</i></span>
+              <div class="price">
+                <span class="de">pagamento único</span>
+                <span class="por"><small>R$</small><span data-preco="avista"></span></span>
+                <span class="parc">à vista, ou <mark>12x R$ <span data-preco="parcela"></span></mark></span>
+              </div>
+              </div>
+              <div class="oc oc-b">
+              <ul class="inc">
+                <li>Caption Flow Pro para Premiere Pro 2025, 2026 e 2027</li>
+                <li>Caption Flow Pro para DaVinci Resolve 21, Free e Studio</li>
+                <li>Aplicativo para Mac e Windows</li>
+                <li>Vídeo aulas passo a passo</li>
+                <li>Atualizações, suporte humano e comunidade de editores</li>
+              </ul>
+              <div class="seals"><span>Funciona no DaVinci Free</span><span>Sem After Effects</span><span>Acesso imediato</span></div>
+              <div class="gar"><span>7<br>dias</span><p><b>Garantia incondicional</b>Instalou e não gostou? Devolvemos 100%.</p></div>
+              </div>
+              <div class="oc oc-c">
+              <a class="cta btn btn-primary" href="https://pay.kiwify.com.br/4MYPdvZ?src=parceiro_will" target="_blank" rel="noopener noreferrer" data-checkout="oferta">Quero o Caption Flow</a>
+              <div class="oproof"><div class="av"><img src="home/bn/img/av-pedro.webp" width="96" height="96" loading="lazy" decoding="async" alt=""><img src="home/bn/img/av-bryan.webp" width="96" height="96" loading="lazy" decoding="async" alt=""><img src="home/bn/img/av-gleisson.webp" width="96" height="96" loading="lazy" decoding="async" alt=""><img src="home/bn/img/av-diego.webp" width="96" height="96" loading="lazy" decoding="async" alt=""><img src="home/bn/img/av-jammal.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></div>+1.200 editores já usam</div>
+              <p class="ends">Pagamento seguro pela Kiwify · <b>Pix, cartão ou boleto</b></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sec s-faq">
+            <h3>Perguntas</h3>
+            <div class="faq">
+              <details><summary>É vitalício mesmo?</summary><p>Sim. Você paga uma vez e usa para sempre, sem mensalidade. As atualizações chegam pelo próprio app, sem custo extra.</p></details>
+              <details><summary>Funciona no DaVinci Resolve Free?</summary><p>Sim. Funciona no DaVinci Resolve 21, Free e Studio.</p></details>
+              <details><summary>Funciona em qualquer versão do Premiere?</summary><p>Funciona no Premiere Pro 2025, 2026 e 2027. Versões anteriores não são suportadas.</p></details>
+              <details><summary>Precisa do After Effects?</summary><p>Não. Roda dentro do Premiere e do DaVinci.</p></details>
+              <details><summary>A instalação é difícil?</summary><p>Não. Baixa o app, entra com o e-mail da compra e ele instala a extensão.</p></details>
+              <details><summary>Preciso de internet para transcrever?</summary><p>Não. A transcrição roda no seu computador, sem limite de minutos.</p></details>
+              <details><summary>Como recebo o acesso?</summary><p>Na hora. A Kiwify manda no e-mail da compra o acesso ao curso, com o download do app e as vídeo aulas.</p></details>
+            </div>
+            <div class="fecho">
+              <h4>Teste por 7 dias no seu próprio projeto.</h4>
+              <p>Instalou e não gostou? Devolvemos 100%. R$ <span data-preco="avista"></span> à vista ou 12x R$ <span data-preco="parcela"></span>.</p>
+              <a class="cta btn btn-primary" href="https://pay.kiwify.com.br/4MYPdvZ?src=parceiro_will" target="_blank" rel="noopener noreferrer" data-checkout="final">Quero o Caption Flow</a>
+            </div>
+          </div>
+
+          <div class="foot">Caption Flow Pro · produto de <a href="https://www.instagram.com/leopatrizzi/" target="_blank" rel="noopener">@leopatrizzi</a></div>
+        </div>
+<div class="lbx" id="lbx" hidden><img id="lbxi" alt=""></div>
+<div class="bb" id="bb"><div class="t"><i>CAPTION FLOW PRO</i><span>Paga uma vez, usa sempre</span></div><div class="rel"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><small>garantia</small><b>7 dias</b></span></div><a href="#of" id="bbgo">Ver oferta</a></div>
+<script>
+(function(){
+  var v=document.getElementById('v'); if(!v) return;
+  var visivel=true, pausouAMao=false, box=v.parentNode;
+  function toca(){ if(pausouAMao) return; var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
+  function liga(){ if(v.src) return; v.src=v.getAttribute('data-src'); v.load(); if(visivel) toca(); }
+  box.addEventListener('click',function(){ if(!v.src){liga();} if(v.paused){pausouAMao=false;toca();} else {pausouAMao=true;v.pause();} });
+  v.addEventListener('pause',function(){box.classList.toggle('pausado',pausouAMao)});
+  v.addEventListener('play',function(){pausouAMao=false;box.classList.remove('pausado')});
+  if(document.readyState==='complete') setTimeout(liga,150); else addEventListener('load',function(){setTimeout(liga,150)});
+  setTimeout(liga,2500);   // se o load demorar (rede lenta), liga mesmo assim
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){visivel=e[0].isIntersecting; if(!v.src) return; if(visivel) toca(); else v.pause();},{threshold:.15}).observe(v);
+})();
+</script>
+<script>
+(function(){
+
+  var v=document.getElementById('v');
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  // capítulos do vídeo (segundos): o último vai até o fim do vídeo
+  var CAP=[0,4.55,8.15,11.9,17.25,22.05,27.4,32.95,38.6];
+  v.addEventListener('timeupdate',function(){
+    var t=v.currentTime, k=-1, NC=CAP.length-1; for(var i=0;i<NC;i++) if(t>=CAP[i]) k=i;
+    chips.forEach(function(c,i){c.classList.toggle('on',i===k&&t<CAP[NC]);c.querySelector('.bar').style.width=(i<k||t>=CAP[NC]?100:i===k?((t-CAP[i])/(CAP[i+1]-CAP[i])*100):0)+'%'});
+  });
+  chips.forEach(function(c){c.addEventListener('click',function(){v.currentTime=CAP[+c.dataset.i]+0.05;v.parentNode.classList.remove('pausado');v.play&&v.play().catch(function(){})})});
+  
+
+
+  // depoimentos: andam sozinhos em loop; segurar pausa e arrasta; soltar volta a andar; tocar abre grande
+  (function(){
+    var dep=document.getElementById('dep'), tr=document.getElementById('depT'), lbx=document.getElementById('lbx'), lbi=document.getElementById('lbxi');
+    var x=0, vel=26, ag=false, x0=0, p0=0, movido=0, ult=0, reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function meio(){return tr.scrollWidth/2}
+    function pos(){var m=meio(); if(m>0){while(-x>=m)x+=m; while(x>0)x-=m;} tr.style.transform='translate3d('+x+'px,0,0)'}
+    var naTela=false, rodando=false;
+    function loop(t){var dt=ult?Math.min(.05,(t-ult)/1000):0; ult=t; if(!ag&&!reduz&&lbx.hidden)x-=vel*dt; pos(); if(naTela||ag) requestAnimationFrame(loop); else {rodando=false; ult=0;}}
+    function acorda(){ if(!rodando){rodando=true; requestAnimationFrame(loop);} }
+    if('IntersectionObserver' in window) new IntersectionObserver(function(e){naTela=e[0].isIntersecting; if(naTela) acorda();}).observe(dep); else {naTela=true; acorda();}
+    dep.addEventListener('pointerdown',function(e){ag=true;acorda();movido=0;x0=x;p0=e.clientX;dep.classList.add('agarrado');try{dep.setPointerCapture(e.pointerId)}catch(_){}});
+    dep.addEventListener('pointermove',function(e){if(!ag)return;var d=e.clientX-p0;movido=Math.max(movido,Math.abs(d));x=x0+d;pos()});
+    function solta(e){if(!ag)return;ag=false;dep.classList.remove('agarrado');
+      if(movido<6&&e&&e.type==='pointerup'){var el=document.elementsFromPoint(e.clientX,e.clientY).filter(function(n){return n.tagName==='IMG'&&n.closest('.dep-col')})[0];
+        if(!el){tr.querySelectorAll('img').forEach(function(i){var r=i.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)el=i})}
+        if(el){lbi.src=el.src;lbx.hidden=false}}}
+    dep.addEventListener('pointerup',solta); dep.addEventListener('pointercancel',solta);
+    lbx.addEventListener('click',function(){lbx.hidden=true});
+  })();
+
+  function go(e){e.preventDefault();var o=document.getElementById('of');window.scrollTo({top:o.getBoundingClientRect().top+window.scrollY-12,behavior:'smooth'})}
+  [].slice.call(document.querySelectorAll('a[href="#of"]')).forEach(function(a){a.addEventListener('click',go)});
+
+  var bb=document.getElementById('bb'), cta=document.getElementById('hero-cta'), of=document.getElementById('of');
+  var ctaGone=false, ofIn=false, fimIn=false, fecho=document.querySelector('.fecho');
+  function upd(){bb.classList.toggle('show',ctaGone&&!ofIn&&!fimIn)}
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(e){ctaGone=e[0].intersectionRatio<.99;upd()},{threshold:[0,.5,.99]}).observe(cta);
+    new IntersectionObserver(function(e){ofIn=e[0].isIntersecting;upd()},{threshold:.15}).observe(of);
+    if(fecho) new IntersectionObserver(function(e){fimIn=e[0].isIntersecting;upd()},{threshold:.3}).observe(fecho);
+  }
+})();
+</script>
+<script>
+// seção da IA: roda o exemplo quando aparece na tela, e repete
+(function(){
+  var box=document.getElementById('iaChat'); if(!box) return;
+  var MSG='Edita esse vídeo do meu jeito: transcreve, corta os silêncios e aplica o meu template Gringa.';
+  var tx=document.getElementById('iaTxt'), p=document.getElementById('iaP'), fim=document.getElementById('iaFim');
+  var st=[1,2,3,4].map(function(i){return document.getElementById('s'+i)}), ias=[].slice.call(box.querySelectorAll('.ias span'));
+  var reduz=matchMedia('(prefers-reduced-motion: reduce)').matches, rodando=false, timers=[], vez=0;
+  function T(f,ms){timers.push(setTimeout(f,ms))}
+  function limpa(){timers.forEach(clearTimeout);timers=[];tx.textContent='';p.style.opacity=0;fim.classList.remove('vis');st.forEach(function(e){e.classList.remove('vis','ok')})}
+  function roda(){limpa(); ias.forEach(function(e,i){e.classList.toggle('on',i===vez%ias.length)}); vez++;
+    if(reduz){tx.textContent=MSG;p.style.opacity=1;st.forEach(function(e){e.classList.add('vis','ok')});fim.classList.add('vis');return}
+    var n=0; (function digita(){tx.textContent=MSG.slice(0,++n); if(n<MSG.length) T(digita,22)})();
+    var t0=MSG.length*22+350; T(function(){p.style.opacity=1},t0);
+    st.forEach(function(e,i){T(function(){e.classList.add('vis')},t0+250+i*900); T(function(){e.classList.add('ok')},t0+1000+i*900)});
+    T(function(){fim.classList.add('vis')},t0+1000+3*900+300);
+    T(roda,t0+1000+3*900+3200);
+  }
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){if(e[0].isIntersecting&&!rodando){rodando=true;roda()}else if(!e[0].isIntersecting&&rodando){rodando=false;limpa()}},{threshold:.35}).observe(box)}else roda();
+})();
+</script>
+<script>
+/* preço na tela, a partir da constante PRECO lá do topo */
+(function(){
+  var parcela = PRECO * JUROS_MES / (1 - Math.pow(1 + JUROS_MES, -12));
+  function br(v, casas){ return v.toLocaleString('pt-BR', {minimumFractionDigits: casas, maximumFractionDigits: casas}); }
+  var txt = { avista: br(PRECO, PRECO % 1 ? 2 : 0), parcela: br(parcela, 2) };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-preco]'), function(el){ el.textContent = txt[el.getAttribute('data-preco')]; });
+})();
+</script>
+</body></html>
